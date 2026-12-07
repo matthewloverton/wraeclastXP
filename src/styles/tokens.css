@@ -1,0 +1,132 @@
+/* wraeclastXP tokens.
+   Night slate + tarnished bronze, lifted from PoE2's own HUD metal and the
+   cold blue-grey of its night zones. Corners are cut, never rounded. */
+
+@font-face {
+  font-family: 'Marcellus SC';
+  src: url('../assets/fonts/MarcellusSC-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('../assets/fonts/BarlowSemiCondensed-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('../assets/fonts/BarlowSemiCondensed-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('../assets/fonts/BarlowSemiCondensed-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('../assets/fonts/BarlowSemiCondensed-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: block;
+}
+
+:root {
+  --scale: 1;
+
+  /* base */
+  --slate: 18 24 32; /* #121820 panel, used with alpha */
+  --slate-raised: #1b2430;
+  --slate-deep: #0e1319;
+  --bronze: #a8864f;
+  --bronze-dim: #6f5a3a;
+  --bronze-hi: #dcb77a;
+  --bone: #ddd5c4;
+  --ash: #8f969d;
+  --ash-dim: #5d646b;
+
+  /* semantic */
+  --boss: #d6705a;
+  --npc: #c8b48a;
+  --loc: #86b2cf;
+  --item: #ddc98a;
+  --gem: #6fc8ad;
+  --perm: #bf9ae6;
+  --league: #c06a7d;
+  --warn: #df9353;
+  --good: #8fbf8a;
+
+  --font-display: 'Marcellus SC', 'Palatino Linotype', serif;
+  --font-text: 'Barlow Semi Condensed', 'Segoe UI', sans-serif;
+
+  --cut: 0.7rem;
+  --cut-sm: 0.35rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(13px * var(--scale));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 500;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- markup tokens (rendered via {@html}) ---------- */
+.t-boss { color: var(--boss); font-weight: 600; }
+.t-npc { color: var(--npc); }
+.t-loc { color: var(--loc); }
+.t-item { color: var(--item); }
+.t-gem { color: var(--gem); font-weight: 600; }
+
+.chip {
+  display: inline-block;
+  margin: 0 0.1rem;
+  padding: 0 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: 0.05rem;
+  clip-path: polygon(0.3rem 0, 100% 0, calc(100% - 0.3rem) 100%, 0 100%);
+  --c: var(--bronze-hi);
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.chip-rgem { --c: var(--gem); }
+.chip-perm { --c: var(--perm); }
+.chip-opt { --c: var(--ash); }
+.chip-craft,
+.chip-asc { --c: var(--item); }
+.chip-map { --c: var(--loc); }
+
+strong { font-weight: 600; color: #ece4d2; }
+em { font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

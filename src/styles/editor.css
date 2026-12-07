@@ -1,0 +1,203 @@
+/* Editor window: same metal and slate as the overlay, at reading size. */
+
+html {
+  font-size: 14px;
+}
+
+body.editor-body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--slate-deep);
+  color: var(--bone);
+  user-select: none;
+}
+
+::selection {
+  background: rgb(220 183 122 / 0.3);
+}
+
+:focus-visible {
+  outline: 1px solid var(--bronze-hi);
+  outline-offset: 2px;
+}
+
+/* ---------- controls ---------- */
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+.field > span {
+  font-size: 0.86rem;
+  color: var(--ash);
+}
+.hint {
+  font-size: 0.86rem;
+  color: var(--ash);
+  line-height: 1.4;
+}
+
+input[type='text'],
+input[type='number'],
+input:not([type]),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid #2c3744;
+  background: #0a0e13;
+  color: var(--bone);
+  font: inherit;
+  font-weight: 500;
+  user-select: text;
+  clip-path: polygon(0.4rem 0, 100% 0, 100% calc(100% - 0.4rem), calc(100% - 0.4rem) 100%, 0 100%, 0 0.4rem);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--bronze);
+  background: #0c1117;
+}
+textarea {
+  resize: vertical;
+  min-height: 3.2rem;
+  line-height: 1.4;
+}
+select {
+  appearance: none;
+  padding-right: 1.6rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--bronze) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--bronze) 50%);
+  background-position:
+    calc(100% - 0.95rem) 55%,
+    calc(100% - 0.65rem) 55%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+option,
+optgroup {
+  background: #0e1319;
+  color: var(--bone);
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--bronze);
+}
+input[type='checkbox'] {
+  appearance: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0;
+  flex: none;
+  border: 1px solid var(--bronze);
+  background: #0a0e13;
+  transform: rotate(45deg) scale(0.85);
+  cursor: pointer;
+}
+input[type='checkbox']:checked {
+  background: var(--bronze-hi);
+  box-shadow: inset 0 0 0 2px #0a0e13;
+}
+
+.btn {
+  --bc: var(--bronze);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 1.15rem;
+  border: 0;
+  background: rgb(168 134 79 / 0.16);
+  color: var(--bronze-hi);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(0.45rem 0, 100% 0, calc(100% - 0.45rem) 100%, 0 100%);
+}
+.btn:hover:not(:disabled) {
+  background: rgb(168 134 79 / 0.3);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn.primary {
+  background: var(--bronze);
+  color: #15110a;
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--bronze-hi);
+}
+.btn.danger {
+  background: rgb(214 112 90 / 0.14);
+  color: var(--boss);
+}
+.btn.danger:hover:not(:disabled) {
+  background: rgb(214 112 90 / 0.26);
+}
+.btn.small {
+  padding: 0.22rem 0.85rem;
+  font-size: 0.9rem;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ash);
+}
+.btn.ghost:hover:not(:disabled) {
+  background: rgb(143 150 157 / 0.12);
+  color: var(--bone);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bronze-hi);
+  font: inherit;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* A cut-corner card. */
+.card {
+  --c: 0.6rem;
+  position: relative;
+  padding: 0.9rem 1rem;
+  background: #131a22;
+  border: 1px solid #222c37;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--bronze-hi);
+}
+
+.callout {
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--bronze);
+  background: rgb(168 134 79 / 0.08);
+  line-height: 1.45;
+}
+
+/* scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3326 transparent;
+}
