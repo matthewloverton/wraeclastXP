@@ -8,6 +8,20 @@ zones from PoE2's `Client.txt`, and gets out of the way when your inventory open
   notes, and your own hidden, reworded or added steps.
 - **Stack:** Tauri 2 (Rust + WebView2) and Svelte 5. About a 4 MB exe; no Electron, no AHK.
 
+![wraeclastXP under the minimap in The Grelwood, showing the zone's route steps and two reminders](docs/screenshots/overlay-ingame.jpg)
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/overlay-closeup.jpg" width="420" alt="Close-up of the overlay: zone header with area and character level, a profile note, the guide's visual cue, route steps with the current one highlighted, the next zone, and gear and vendor reminders">
+</p>
+<p align="center"><em>The overlay up close: your profile's note, the guide's steps for the zone, what's next, and reminders.</em></p>
+
+| Route editor | Reminders |
+|---|---|
+| ![Profile editor, Route tab: Act I zones with their steps, plus buttons to add notes and steps](docs/screenshots/editor-route.png) | ![Profile editor, Reminders tab: gear, vendor and passive reminders triggered by level or zone](docs/screenshots/editor-reminders.png) |
+| Build on Domistae's route: add notes and steps, or hide and reword any step. | Gear, vendor and passive reminders that pop up at a level or zone. |
+
 ## Download
 
 Get the latest build from [Releases](https://github.com/matthewloverton/wraeclastXP/releases/latest)
